@@ -1,0 +1,15 @@
+---
+- name: Deploy nginx with virtual hosts
+  hosts: webservers
+  remote_user: runner
+  become: true
+  gather_facts: false
+
+  vars:
+    sites:
+      - mehmat.ru
+      - fizfak.ru
+      - etis.com
+
+  roles:
+    - webserver
